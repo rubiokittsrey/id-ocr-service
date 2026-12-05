@@ -1,0 +1,18 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+pydantic==2.10.4
+pydantic-settings==2.7.0
+rapidocr-onnxruntime==1.4.4
+opencv-python-headless==4.10.0.84
+# not 1.26.4: no cp313 wheel. 2.x verified with rapidocr-onnxruntime 1.4.4.
+numpy==2.5.2
+pillow==11.1.0
+rapidfuzz==3.11.0
+# philid QR. cv2's decoder fails on codes this dense (73x73+); no system libs needed.
+zxing-cpp==3.1.1
+
+# rapidocr-onnxruntime pulls in the GUI opencv (needs libGL). after installing:
+#
+#   pip uninstall -y opencv-python
+#   pip install --force-reinstall --no-deps opencv-python-headless==4.10.0.84

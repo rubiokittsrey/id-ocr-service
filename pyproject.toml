@@ -1,0 +1,14 @@
+[tool.ruff]
+target-version = "py313"
+line-length = 90
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+
+# en dashes in prose are deliberate
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+# no DTZ: card dates are civil dates, and a timezone could shift them a day
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
